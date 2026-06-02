@@ -1,0 +1,69 @@
+apiVersion: primus/v2
+modules:
+  - id: postgres-go-http
+    version: 1.4.2
+    source: git::https://github.com/JarenDamm/primus-modules.git//postgres-go-http?ref=main
+    sourceCommit: dfa3c0b1433804a412c81ec71a7260fc2fafed61
+    managed:
+      - path: internal/app/cap_postgres.go
+        hash: sha256:091c48918e8a798fbb407dd9a898ceade13c1912632931d3bf614c8d81e92af1
+      - path: .github/workflows/db-tests.yml
+        hash: sha256:9104135e89f5eed6885b9bb754885e21f0739d8398f0fd2af983964c7e75e145
+    scaffolded:
+      - path: internal/app/cap_postgres_example.go
+        hash: sha256:211dd290cbb436f972e57969386c56a618aff6d5fbab2a3e3aaa039ee71810ef
+    regions:
+      - file: compose.yaml
+        regionId: postgres-service
+        hash: sha256:6d196e91f225bd30a9d0b79c036279b115b604130e830fdfb2d2085f3ce65cb3
+      - file: go.mod
+        regionId: postgres-deps
+        hash: sha256:509d57f3091a947335f292f98b6379a041509f92bf3b8004099feee926f93aa6
+  - id: cicd-github
+    version: 1.0.0
+    source: git::https://github.com/JarenDamm/primus-modules.git//cicd-github?ref=main
+    sourceCommit: dfa3c0b1433804a412c81ec71a7260fc2fafed61
+    managed:
+      - path: .github/workflows/ci.yml
+        hash: sha256:fac0de100ac510a691b47ad802cc61e21a0083f94463f7fe06c54196523c7e6c
+  - id: scp-github
+    version: 1.0.0
+    source: git::https://github.com/JarenDamm/primus-modules.git//scp-github?ref=main
+    sourceCommit: dfa3c0b1433804a412c81ec71a7260fc2fafed61
+    scaffolded:
+      - path: .github/CODEOWNERS
+        hash: sha256:c49cc9bc30094acf5a6f9a8b2118ac615a9e7ec176ea2eb8522f78d3b80e799e
+  - id: language-go-http
+    version: 1.0.0
+    source: git::https://github.com/JarenDamm/primus-modules.git//language-go-http?ref=main
+    sourceCommit: dfa3c0b1433804a412c81ec71a7260fc2fafed61
+    managed:
+      - path: internal/app/app.go
+        hash: sha256:bcdb363d718a88de7b60208864fd99015cb67fd1104f3b0c9792506a116e8566
+      - path: internal/app/app_test.go
+        hash: sha256:1b5fecf9aec71c43a2ac686d2d7028887165b13afc3f6b60bf2b5baacd7e241a
+      - path: Dockerfile
+        hash: sha256:ae85d533e085e7178843b47315e7bebc022fafa99fe4e586926a4d1cc1a0f0df
+      - path: .dockerignore
+        hash: sha256:a3c5747e3df8c52d713bfa4499b98ad421d0ba001313a8ad72454b88f3bf36c0
+      - path: .golangci.yml
+        hash: sha256:27dbd09b4debb2fbb12e3ae74c090fe5025de74ae58fd64424eebb840efb105b
+      - path: Makefile
+        hash: sha256:1e05d2122eec209e063bb319a5df42a9f68d72c10d3fcb93dee50f09a6b47b3b
+    scaffolded:
+      - path: cmd/server/main.go
+        hash: sha256:5b59411fe9fc7a79064beb79c41aeb711a11db3c75f5d8779bc74d08d0df4956
+      - path: internal/app/hello.go
+        hash: sha256:145bb60b68db70af299f1cff8261ce57b78198ee53a312172f153c1bb5e9b44d
+      - path: internal/app/hello_test.go
+        hash: sha256:38ec47e831d432c3793cecad72fc6ac02cf3dc40ddbbdbf7ec818381fd4180e5
+      - path: internal/config/config.go
+        hash: sha256:a415b892b5d3139c93ecfffd7b9f46c7c59dbac57e5d5bf0e8e9307a4045fb3b
+      - path: internal/logging/logging.go
+        hash: sha256:7bd0f8e0079a377d008bb9f0eafe4ddbd8c4f7bc8ab1a347ea1e74c095a5456e
+    regions:
+      - file: go.mod
+        regionId: go-module
+        hash: sha256:ca907081dd19964f448f392a19e55b9916011b0de81b6a0f0199a9a1e7cf305f
+inputsHash: sha256:d43f6e6e2b5093b721e0e097ea06b1879a5c048b51b4c4697b582bbfa112afb9
+generatedAt: "2026-06-02T20:51:03Z"
