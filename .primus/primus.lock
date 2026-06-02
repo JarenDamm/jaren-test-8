@@ -1,24 +1,5 @@
 apiVersion: primus/v2
 modules:
-  - id: postgres-go-http
-    version: 1.4.2
-    source: git::https://github.com/JarenDamm/primus-modules.git//postgres-go-http?ref=main
-    sourceCommit: dfa3c0b1433804a412c81ec71a7260fc2fafed61
-    managed:
-      - path: internal/app/cap_postgres.go
-        hash: sha256:091c48918e8a798fbb407dd9a898ceade13c1912632931d3bf614c8d81e92af1
-      - path: .github/workflows/db-tests.yml
-        hash: sha256:9104135e89f5eed6885b9bb754885e21f0739d8398f0fd2af983964c7e75e145
-    scaffolded:
-      - path: internal/app/cap_postgres_example.go
-        hash: sha256:211dd290cbb436f972e57969386c56a618aff6d5fbab2a3e3aaa039ee71810ef
-    regions:
-      - file: compose.yaml
-        regionId: postgres-service
-        hash: sha256:6d196e91f225bd30a9d0b79c036279b115b604130e830fdfb2d2085f3ce65cb3
-      - file: go.mod
-        regionId: postgres-deps
-        hash: sha256:509d57f3091a947335f292f98b6379a041509f92bf3b8004099feee926f93aa6
   - id: cicd-github
     version: 1.0.0
     source: git::https://github.com/JarenDamm/primus-modules.git//cicd-github?ref=main
@@ -65,5 +46,41 @@ modules:
       - file: go.mod
         regionId: go-module
         hash: sha256:ca907081dd19964f448f392a19e55b9916011b0de81b6a0f0199a9a1e7cf305f
+  - id: postgres-go-http
+    version: 1.4.2
+    source: git::https://github.com/JarenDamm/primus-modules.git//postgres-go-http?ref=main
+    sourceCommit: dfa3c0b1433804a412c81ec71a7260fc2fafed61
+    managed:
+      - path: internal/app/cap_postgres.go
+        hash: sha256:091c48918e8a798fbb407dd9a898ceade13c1912632931d3bf614c8d81e92af1
+      - path: .github/workflows/db-tests.yml
+        hash: sha256:9104135e89f5eed6885b9bb754885e21f0739d8398f0fd2af983964c7e75e145
+    scaffolded:
+      - path: internal/app/cap_postgres_example.go
+        hash: sha256:211dd290cbb436f972e57969386c56a618aff6d5fbab2a3e3aaa039ee71810ef
+    regions:
+      - file: compose.yaml
+        regionId: postgres-service
+        hash: sha256:6d196e91f225bd30a9d0b79c036279b115b604130e830fdfb2d2085f3ce65cb3
+      - file: go.mod
+        regionId: postgres-deps
+        hash: sha256:509d57f3091a947335f292f98b6379a041509f92bf3b8004099feee926f93aa6
+  - id: redis-go-http
+    version: 1.0.0
+    source: git::https://github.com/JarenDamm/primus-modules.git//redis-go-http?ref=main
+    sourceCommit: dfa3c0b1433804a412c81ec71a7260fc2fafed61
+    managed:
+      - path: internal/app/cap_redis.go
+        hash: sha256:cba2606e09dec06ef685254ea86a7e3bc367467fcc7b04fc0fae3ee7851930ef
+    scaffolded:
+      - path: internal/app/cap_redis_example.go
+        hash: sha256:3794a7b9671d9e7e3eef2fa2a417ae3529b219818f973f4b16a01f44e79f5a59
+    regions:
+      - file: compose.yaml
+        regionId: redis-service
+        hash: sha256:e5d33125dfc9205232f9fca3521bce036fab2d2b6d98f759aa6a5fbd58a52309
+      - file: go.mod
+        regionId: redis-deps
+        hash: sha256:0fd511af61c4871e185e3520dd54de7f3c4ff74b70fe9af7f60394f3c5136512
 inputsHash: sha256:d43f6e6e2b5093b721e0e097ea06b1879a5c048b51b4c4697b582bbfa112afb9
-generatedAt: "2026-06-02T20:51:03Z"
+generatedAt: "2026-06-02T21:39:13Z"

@@ -3,6 +3,7 @@ archetype: http
 language: go
 capabilities:
   - postgres
+  - cache
 ci: github
 scp: github
 inputs:
