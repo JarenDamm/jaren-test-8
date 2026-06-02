@@ -24,11 +24,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: "Check catalog required: floors"
-        # PRIMUS_CATALOG must be configured as a repo or org variable.
-        # The leading `: ${PRIMUS_CATALOG:?…}` line halts the step early
-        # (with a clear message) when the variable is unset.
+        # PRIMUS_CATALOG must be configured as a repo or org variable to
+        # enable this check. When unset, the step skips with exit 0 — same
+        # posture as the primus-not-on-PATH skip below: an un-configured
+        # nag shouldn't show up red on every PR. The job is the nag; the
+        # red badge people actually need is below_floor rows from a real
+        # check run, not a config-missing badge.
         run: |
-          : "${PRIMUS_CATALOG:?set PRIMUS_CATALOG (repo or org variable) to enable check-required}"
+          if [[ -z "${PRIMUS_CATALOG:-}" ]]; then
+            echo "PRIMUS_CATALOG (repo or org variable) is not set — skipping check-required nag. Set it to a catalog source URI to enable per-PR floor checking."
+            exit 0
+          fi
           if ! command -v primus >/dev/null 2>&1; then
             echo "primus not on PATH — install it in the runner image to enable this nag."
             exit 0
